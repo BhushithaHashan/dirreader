@@ -17,18 +17,21 @@ int main(){
     unsigned int fd = syscall(SYS_open,".",O_RDONLY|__O_DIRECTORY);
     if (fd<0)       
     {
-        syscall(SYS_write,STDERR_FILENO,"error occured while openning directory!!\n",42);
+        // syscall(SYS_write,STDERR_FILENO,"error occured while openning directory!!\n",42);
+        print_str(STDERR_FILENO,"An error occured while openning directory!!\n");
     }
-    syscall(SYS_write,STDOUT_FILENO,"directory opened successfully!!\n",33);
+    // syscall(SYS_write,STDOUT_FILENO,"directory opened successfully!!\n",33);
+    print_str(STDOUT_FILENO,"directory opened successfully!!\n");
     char intBuf[13];
-    int count =int_to_char(intBuf,fd);
-    syscall(SYS_write,STDOUT_FILENO,intBuf,count);
-    syscall(SYS_write,STDOUT_FILENO,":fd of the opened dir\n",23);
+    // int count =int_to_char(intBuf,fd);
+    int count;
+    // syscall(SYS_write,STDOUT_FILENO,intBuf,count);
+    // syscall(SYS_write,STDOUT_FILENO,":fd of the opened dir\n",23);
     char buff[1024];
     int readDirstat = syscall(SYS_getdents64,fd,buff,1024);
     count = int_to_char(intBuf,readDirstat);
-    syscall(SYS_write,STDOUT_FILENO,intBuf,count);
-    syscall(SYS_write,STDOUT_FILENO,"\n",2);
+    // syscall(SYS_write,STDOUT_FILENO,intBuf,count);
+    // syscall(SYS_write,STDOUT_FILENO,"\n",2);
     struct linux_dirent64 *id = (struct linux_dirent64 *)buff;
     char *dirPtr = buff;
     long rposition = 0;

@@ -80,7 +80,7 @@ int int_to_char(char *buff, int number) {
 }
 
 void print_str(int fd,char *s){
- 
+    syscall(SYS_write,fd,s,calc_char_count(s));
 }
 void print_newLine(){
     syscall(SYS_write,STDOUT_FILENO,"\n",2);
