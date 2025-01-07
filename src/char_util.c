@@ -82,3 +82,6 @@ int int_to_char(char *buff, int number) {
 void print_str(int fd,char *s){
  
 }
+void print_newLine(){
+    syscall(SYS_write,STDOUT_FILENO,"\n",2);
+}

@@ -37,6 +37,7 @@ int main(){
     char *title[2] ={titleOne,titleTwo};
     int rowCount[] = {24,24};
     print_row(STDOUT_FILENO,title,rowCount,2);
+    print_newLine();
     while(rposition<readDirstat){
         char *fileName = id->d_name;
         char fileTypeVal = id->d_type;
@@ -55,8 +56,8 @@ int main(){
             
         }
         char *row[2] = {fileName,fileTypeName};
-        print_row();
-        syscall(SYS_write,STDOUT_FILENO,"\n",2);
+        print_row(STDOUT_FILENO,row,rowCount,2);
+        // syscall(SYS_write,STDOUT_FILENO,"\n",2);
         dirPtr += id->d_reclen;
         rposition += id->d_reclen;
         id = (struct linux_dirent64 *)dirPtr;
