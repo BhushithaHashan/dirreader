@@ -1,5 +1,6 @@
-#include <char_util.h>
+#include "../include/char_util.h"
 #include <sys/syscall.h>
+#include <unistd.h>
 
 
 void print_row(int fd, char *strings[], int widths[], int count) {
@@ -76,4 +77,8 @@ int int_to_char(char *buff, int number) {
         buff[0] = '-';
     }
     return total_len;
+}
+
+void print_str(int fd,char *s){
+ 
 }

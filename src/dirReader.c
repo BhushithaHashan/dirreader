@@ -1,0 +1,67 @@
+#include "../include/char_util.h"
+#include <unistd.h>
+#include <sys/syscall.h>
+#include <fcntl.h>
+
+
+struct linux_dirent64 {
+    unsigned long  d_ino;     /* 64-bit Inode number */
+    long           d_off;     /* 64-bit Offset to next dirent */
+    unsigned short d_reclen;  /* Length of this entire record */
+    unsigned char  d_type;    /* File type */
+    char           d_name[];  /* Filename (null-terminated) */
+};
+
+
+int main(){
+    unsigned int fd = syscall(SYS_open,".",O_RDONLY|__O_DIRECTORY);
+    if (fd<0)       
+    {
+        syscall(SYS_write,STDERR_FILENO,"error occured while openning directory!!\n",42);
+    }
+    syscall(SYS_write,STDOUT_FILENO,"directory opened successfully!!\n",33);
+    char intBuf[13];
+    int count =int_to_char(intBuf,fd);
+    syscall(SYS_write,STDOUT_FILENO,intBuf,count);
+    syscall(SYS_write,STDOUT_FILENO,":fd of the opened dir\n",23);
+    char buff[1024];
+    int readDirstat = syscall(SYS_getdents64,fd,buff,1024);
+    count = int_to_char(intBuf,readDirstat);
+    syscall(SYS_write,STDOUT_FILENO,intBuf,count);
+    syscall(SYS_write,STDOUT_FILENO,"\n",2);
+    struct linux_dirent64 *id = (struct linux_dirent64 *)buff;
+    char *dirPtr = buff;
+    long rposition = 0;
+    char *titleOne = "fileName";
+    char *titleTwo = "fileType";
+    char *title[2] ={titleOne,titleTwo};
+    int rowCount[] = {24,24};
+    print_row(STDOUT_FILENO,title,rowCount,2);
+    while(rposition<readDirstat){
+        char *fileName = id->d_name;
+        char fileTypeVal = id->d_type;
+        char *fileTypeName;
+        // syscall(SYS_write,STDOUT_FILENO,fileName,calc_char_count(fileName));
+        // syscall(SYS_write,STDOUT_FILENO,"\t",2);
+        if (fileTypeVal == 4)
+        {
+            // syscall(SYS_write,STDOUT_FILENO,"[dir]",6);
+            fileTypeName = "[dir]";
+
+        }else if (fileTypeVal == 8)
+        {
+            // syscall(SYS_write,STDOUT_FILENO,"[file]",7);
+            fileTypeName = "[file]";
+            
+        }
+        char *row[2] = {fileName,fileTypeName};
+        print_row();
+        syscall(SYS_write,STDOUT_FILENO,"\n",2);
+        dirPtr += id->d_reclen;
+        rposition += id->d_reclen;
+        id = (struct linux_dirent64 *)dirPtr;
+    }
+    
+
+}
+
