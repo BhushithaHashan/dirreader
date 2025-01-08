@@ -18,7 +18,16 @@ int main(){
     if (fd<0)       
     {
         // syscall(SYS_write,STDERR_FILENO,"error occured while openning directory!!\n",42);
-        print_str(STDERR_FILENO,"An error occured while openning directory!!\n");
+        if (fd==-13)
+        {
+            print_str(STDERR_FILENO,"Error Occured while opening directory\nerr:Permission Denied\n");
+        }
+        if (fd==-2)
+        {
+            print_str(STDERR_FILENO,"Error Occured while openning directory\nerr:Directory does not exist\n");
+        }else{
+            print_str(STDERR_FILENO,"Error Occured while openning directory\n");
+        }
     }
     // syscall(SYS_write,STDOUT_FILENO,"directory opened successfully!!\n",33);
     print_str(STDOUT_FILENO,"directory opened successfully!!\n");
