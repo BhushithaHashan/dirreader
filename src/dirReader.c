@@ -13,8 +13,47 @@ struct linux_dirent64 {
 };
 
 
-int main(){
-    unsigned int fd = syscall(SYS_open,".",O_RDONLY|__O_DIRECTORY);
+int main(int argc,char **argv,char **envp){
+    int flag_a,flag_s,flag_p;
+    flag_a = 1;
+    flag_s = 2;
+    flag_p = 4;
+    int flagStat = 0;
+    unsigned int fd;
+    char *path;
+    if (argc == 1)
+    {   //take the current wrking dir if theres no args passed in
+        path = ".";  
+    }else{
+        for (int i = 1; i < argc; i++)
+        {
+            if (argv[i][0]=='-')
+            {
+                for (int j = 1; argv[i][j]=='\0'; j++)
+                {
+                    switch (argv[i][j]) {
+                        case 'a':
+                            flagStat += flag_a;
+                            break;
+                        case 's':
+                            flagStat += flag_s;
+                            break;
+                        case 'p':
+                            flagStat += flag_p;
+                            break;
+                        default:
+                            break;
+                    }
+                }
+                
+            }else{
+                path = argv[i];;
+            }
+              
+        }
+        
+    }
+    fd = syscall(SYS_open,path,O_RDONLY|__O_DIRECTORY);
     if (fd<0)       
     {
         // syscall(SYS_write,STDERR_FILENO,"error occured while openning directory!!\n",42);
@@ -46,9 +85,12 @@ int main(){
     long rposition = 0;
     char *titleOne = "fileName";
     char *titleTwo = "fileType";
-    char *title[2] ={titleOne,titleTwo};
-    int rowCount[] = {24,24};
-    print_row(STDOUT_FILENO,title,rowCount,2);
+    char *titleThree = "size";
+    char *titleFour = "permission";
+    char *title;
+    int colCount[4];
+    
+    print_row(STDOUT_FILENO,title,colCount,2);
     print_newLine();
     while(rposition<readDirstat){
         char *fileName = id->d_name;
@@ -68,7 +110,7 @@ int main(){
             
         }
         char *row[2] = {fileName,fileTypeName};
-        print_row(STDOUT_FILENO,row,rowCount,2);
+        print_row(STDOUT_FILENO,row,colCount,2);
         // syscall(SYS_write,STDOUT_FILENO,"\n",2);
         dirPtr += id->d_reclen;
         rposition += id->d_reclen;
