@@ -90,49 +90,69 @@ int main(int argc,char **argv,char **envp){
     //counter for columns
     int colCount = 2;
     int showHiddenFlag = 0;
-    switch (flagStat)
+    if (flagStat & 1)
     {
-    case 1:
         showHiddenFlag = 1;
-        break;
-    case 2:
-        colCount++;
-        title[2] = titleThree;
-        colLineCount[2] = 24;
-        break;
-    case 3:
-        showHiddenFlag = 1;
-        colCount++;
-        title[2] = titleThree;
-        colLineCount[2] = 24;
-        break;
-    case 4:
-        colCount++;
-        title[2] = titleFour;
-        colLineCount[2] = 28;
-        break;
-    case 5:
-        colCount++;
-        showHiddenFlag = 1;
-        title[2] = titleFour;
-        colLineCount[2] = 28;
-        break;
-    case 6:
-        title[2] = titleThree;
-        colLineCount[2] = 24;
-        title[3] = titleFour;
-        colLineCount[2] = 28;
-        count+=2;
-    case 7:
-        showHiddenFlag = 1;
-        title[2] = titleThree;
-        colLineCount[2] = 24;
-        title[3] = titleFour;
-        colLineCount[2] = 28;
-        count+=3;
-    default:
-        break;
     }
+    if (flagStat & 2)
+    {
+        colCount++;
+        title[colCount] = titleThree;
+        colLineCount[2] = 24;
+    }
+    if (flagStat & 4)   
+    {
+        colCount++;
+        title[colCount] = titleFour;
+        colLineCount[2] = 28;
+        
+    }
+    
+    
+    
+    // switch (flagStat)
+    // {
+    // case 1:
+    //     showHiddenFlag = 1;
+    //     break;
+    // case 2:
+    //     colCount++;
+    //     title[2] = titleThree;
+    //     colLineCount[2] = 24;
+    //     break;
+    // case 3:
+    //     showHiddenFlag = 1;
+    //     colCount++;
+    //     title[2] = titleThree;
+    //     colLineCount[2] = 24;
+    //     break;
+    // case 4:
+    //     colCount++;
+    //     title[2] = titleFour;
+    //     colLineCount[2] = 28;
+    //     break;
+    // case 5:
+    //     colCount++;
+    //     showHiddenFlag = 1;
+    //     title[2] = titleFour;
+    //     colLineCount[2] = 28;
+    //     break;
+    // case 6:
+    //     title[2] = titleThree;
+    //     colLineCount[2] = 24;
+    //     title[3] = titleFour;
+    //     colLineCount[2] = 28;
+    //     count+=2;
+    // case 7:
+    //     showHiddenFlag = 1;
+    //     title[2] = titleThree;
+    //     colLineCount[2] = 24;
+    //     title[3] = titleFour;
+    //     colLineCount[2] = 28;
+    //     count+=3;
+    // default:
+    //     break;
+    // }
     char buff[1024];
     int readDirstat;
     while((readDirstat=syscall(SYS_getdents64,fd,buff,1024))>0){
