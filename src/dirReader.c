@@ -75,14 +75,6 @@ int main(int argc,char **argv,char **envp){
     int count;
     // syscall(SYS_write,STDOUT_FILENO,intBuf,count);
     // syscall(SYS_write,STDOUT_FILENO,":fd of the opened dir\n",23);
-    char buff[1024];
-    int readDirstat = syscall(SYS_getdents64,fd,buff,1024);
-    count = int_to_char(intBuf,readDirstat);
-    // syscall(SYS_write,STDOUT_FILENO,intBuf,count);
-    // syscall(SYS_write,STDOUT_FILENO,"\n",2);
-    struct linux_dirent64 *id = (struct linux_dirent64 *)buff;
-    char *dirPtr = buff;
-    long rposition = 0;
     char *titleOne = "fileName";
     char *titleTwo = "fileType";
     char *titleThree = "size[kb]";
@@ -106,19 +98,53 @@ int main(int argc,char **argv,char **envp){
     case 2:
         colCount++;
         title[2] = titleThree;
-        colLineCount[2] =
+        colLineCount[2] = 24;
         break;
     case 3:
         showHiddenFlag = 1;
         colCount++;
+        title[2] = titleThree;
+        colLineCount[2] = 24;
         break;
     case 4:
         colCount++;
+        title[2] = titleFour;
+        colLineCount[2] = 28;
         break;
-    
+    case 5:
+        colCount++;
+        showHiddenFlag = 1;
+        title[2] = titleFour;
+        colLineCount[2] = 28;
+        break;
+    case 6:
+        title[2] = titleThree;
+        colLineCount[2] = 24;
+        title[3] = titleFour;
+        colLineCount[2] = 28;
+        count+=2;
+    case 7:
+        showHiddenFlag = 1;
+        title[2] = titleThree;
+        colLineCount[2] = 24;
+        title[3] = titleFour;
+        colLineCount[2] = 28;
+        count+=3;
     default:
         break;
     }
+    char buff[1024];
+    int readDirstat;
+    while((readDirstat=syscall(SYS_getdents64,fd,buff,1024))>0){
+
+    }
+    readDirstat = syscall(SYS_getdents64,fd,buff,1024);
+    count = int_to_char(intBuf,readDirstat);
+    // syscall(SYS_write,STDOUT_FILENO,intBuf,count);
+    // syscall(SYS_write,STDOUT_FILENO,"\n",2);
+    struct linux_dirent64 *id = (struct linux_dirent64 *)buff;
+    char *dirPtr = buff;
+    long rposition = 0;
     
     print_row(STDOUT_FILENO,title,colCount,2);
     print_newLine();
