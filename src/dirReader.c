@@ -85,12 +85,16 @@ int main(int argc,char **argv,char **envp){
     long rposition = 0;
     char *titleOne = "fileName";
     char *titleTwo = "fileType";
-    char *titleThree = "size";
+    char *titleThree = "size[kb]";
     char *titleFour = "permission";
     //column title list(title row)
-    char *title;
+    char *title[4];
+    title[0] = titleOne;
+    title[1] = titleTwo;
     //count of char lengths of each coumn
     int colLineCount[4];
+    colLineCount[0] = 24;
+    colLineCount[1] = 10;
     //counter for columns
     int colCount = 2;
     int showHiddenFlag = 0;
@@ -98,6 +102,18 @@ int main(int argc,char **argv,char **envp){
     {
     case 1:
         showHiddenFlag = 1;
+        break;
+    case 2:
+        colCount++;
+        title[2] = titleThree;
+        colLineCount[2] =
+        break;
+    case 3:
+        showHiddenFlag = 1;
+        colCount++;
+        break;
+    case 4:
+        colCount++;
         break;
     
     default:
