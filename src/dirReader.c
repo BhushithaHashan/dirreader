@@ -29,7 +29,7 @@ int main(int argc,char **argv,char **envp){
         {
             if (argv[i][0]=='-')
             {
-                for (int j = 1; argv[i][j]=='\0'; j++)
+                for (int j = 1; argv[i][j]!='\0'; j++)
                 {
                     switch (argv[i][j]) {
                         case 'a':
@@ -53,6 +53,9 @@ int main(int argc,char **argv,char **envp){
         }
         
     }
+    char flagbuff[13];
+    int flgstat = int_to_char(flagbuff,flagStat);
+    print_str(STDOUT_FILENO,flagbuff);
     fd = syscall(SYS_open,path,O_RDONLY|__O_DIRECTORY);
     if (fd<0)       
     {
@@ -93,18 +96,21 @@ int main(int argc,char **argv,char **envp){
     if (flagStat & 1)
     {
         showHiddenFlag = 1;
+        print_str(STDOUT_FILENO,"hiddenflag enc");
     }
     if (flagStat & 2)
     {
         colCount++;
         title[colCount] = titleThree;
         colLineCount[2] = 24;
+        print_str(STDOUT_FILENO,"size flag enc");
     }
     if (flagStat & 4)   
     {
         colCount++;
         title[colCount] = titleFour;
         colLineCount[2] = 28;
+        print_str(STDOUT_FILENO,"permission flag enc");
         
     }
     
@@ -155,9 +161,9 @@ int main(int argc,char **argv,char **envp){
     // }
     char buff[1024];
     int readDirstat;
-    while((readDirstat=syscall(SYS_getdents64,fd,buff,1024))>0){
+    // while((readDirstat=syscall(SYS_getdents64,fd,buff,1024))>0){
 
-    }
+    // }
     readDirstat = syscall(SYS_getdents64,fd,buff,1024);
     count = int_to_char(intBuf,readDirstat);
     // syscall(SYS_write,STDOUT_FILENO,intBuf,count);
@@ -166,7 +172,7 @@ int main(int argc,char **argv,char **envp){
     char *dirPtr = buff;
     long rposition = 0;
     
-    print_row(STDOUT_FILENO,title,colCount,2);
+    print_row(STDOUT_FILENO,title,colLineCount,2);
     print_newLine();
     while(rposition<readDirstat){
         char *fileName = id->d_name;
@@ -186,7 +192,7 @@ int main(int argc,char **argv,char **envp){
             
         }
         char *row[2] = {fileName,fileTypeName};
-        print_row(STDOUT_FILENO,row,colCount,2);
+        print_row(STDOUT_FILENO,row,colLineCount,2);
         // syscall(SYS_write,STDOUT_FILENO,"\n",2);
         dirPtr += id->d_reclen;
         rposition += id->d_reclen;
