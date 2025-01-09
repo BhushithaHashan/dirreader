@@ -87,8 +87,22 @@ int main(int argc,char **argv,char **envp){
     char *titleTwo = "fileType";
     char *titleThree = "size";
     char *titleFour = "permission";
+    //column title list(title row)
     char *title;
-    int colCount[4];
+    //count of char lengths of each coumn
+    int colLineCount[4];
+    //counter for columns
+    int colCount = 2;
+    int showHiddenFlag = 0;
+    switch (flagStat)
+    {
+    case 1:
+        showHiddenFlag = 1;
+        break;
+    
+    default:
+        break;
+    }
     
     print_row(STDOUT_FILENO,title,colCount,2);
     print_newLine();
