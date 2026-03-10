@@ -8,7 +8,8 @@ int int_to_char(char *buff, int number);
 int calc_char_count(char *buff);
 
 //write string to fd passed above
-void print_str(int fd, char *s) ;
+void print_str(int fd, char *s);
 //str format print
 void print_row(int fd, char *strings[], int widths[], int count);
+void print_newLine();
 #endif
